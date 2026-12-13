@@ -1,0 +1,1077 @@
+
+/* ============================================
+   ETERNALS SMP - COMPLETE WEBSITE JAVASCRIPT
+   Features:
+   1. Floating Sky Blue Particles
+   2. Smooth Scrolling
+   3. Custom Player PNG Images
+   4. Staff Cards
+   5. Copy Server IP
+   6. Java / Bedrock Tabs
+   7. Scroll Reveal Animations
+   8. Mobile Navigation
+   9. FAQ Accordion
+   10. Scroll Progress Bar
+   11. Back To Top
+============================================ */
+
+
+/* ============================================
+   1. WEBSITE CONFIGURATION
+============================================ */
+
+const CONFIG = {
+
+    serverIP: "Eternals-smp.aternos.me",
+
+    javaPort: "55627",
+
+    bedrockPort: "55627",
+
+    owner: "Farhan",
+
+    discord: "https://discord.gg/2JExghAaA",
+
+    youtube: "https://youtube.com/@btwfenix?si=yOpI0d2MUn-d85Zo",
+
+
+    // PLAYER IMAGES
+
+    players: [
+
+        {
+            name: "BTWFenix",
+            image: "images/players/farhan.png"
+        },
+
+        {
+            name: "Draven",
+            image: "images/players/player1.png"
+        },
+
+        {
+            name: "PlayerTwo",
+            image: "images/players/player2.png"
+        },
+
+        {
+            name: "PlayerThree",
+            image: "images/players/player3.png"
+        },
+
+        {
+            name: "PlayerFour",
+            image: "images/players/player4.png"
+        },
+
+        {
+            name: "PlayerFive",
+            image: "images/players/player5.png"
+        }
+
+    ],
+
+
+    // STAFF IMAGES
+
+    staff: [
+
+        {
+            name: "Farhan",
+            role: "OWNER",
+            image: "images/players/farhan.png"
+        },
+
+        {
+            name: "Draven",
+            role: "ADMIN",
+            image: "images/players/admin.png"
+        },
+
+        {
+            name: "ModName",
+            role: "MODERATOR",
+            image: "images/players/mod.png"
+        },
+
+        {
+            name: "HelperName",
+            role: "HELPER",
+            image: "images/players/helper.png"
+        }
+
+    ]
+
+};
+
+
+/* ============================================
+   2. MAIN INITIALIZATION
+============================================ */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+
+    /* ========================================
+       3. SERVER DETAILS
+    ======================================== */
+
+    document.querySelectorAll(
+        "#hero-ip, #join-server-ip"
+    ).forEach(element => {
+
+        element.textContent = CONFIG.serverIP;
+
+    });
+
+
+    const edition = document.getElementById("server-edition");
+
+    if (edition) {
+        edition.textContent = "Java + Bedrock";
+    }
+
+
+    const ownerName = document.getElementById("owner-name");
+
+    if (ownerName) {
+        ownerName.textContent = CONFIG.owner;
+    }
+
+
+    const year = document.getElementById("year");
+
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
+
+
+    /* ========================================
+       4. DISCORD AND YOUTUBE LINKS
+    ======================================== */
+
+    const discordLink = document.getElementById("discord-link");
+
+    const footerDiscord = document.getElementById("footer-discord");
+
+    if (discordLink) {
+        discordLink.href = CONFIG.discord;
+    }
+
+    if (footerDiscord) {
+        footerDiscord.href = CONFIG.discord;
+    }
+
+
+    /* ========================================
+       5. TOAST NOTIFICATION
+    ======================================== */
+
+    const toast = document.getElementById("toast");
+
+    let toastTimer;
+
+
+    function showToast(message) {
+
+        if (!toast) return;
+
+        toast.textContent = message;
+
+        toast.classList.add("show");
+
+        clearTimeout(toastTimer);
+
+        toastTimer = setTimeout(() => {
+
+            toast.classList.remove("show");
+
+        }, 2300);
+
+    }
+
+
+    /* ========================================
+       6. COPY SERVER IP
+    ======================================== */
+
+    async function copyText(text) {
+
+        if (
+            navigator.clipboard &&
+            window.isSecureContext
+        ) {
+
+            await navigator.clipboard.writeText(text);
+
+            return;
+
+        }
+
+
+        const input = document.createElement("textarea");
+
+        input.value = text;
+
+        input.style.position = "fixed";
+
+        input.style.opacity = "0";
+
+        document.body.appendChild(input);
+
+        input.select();
+
+        const success = document.execCommand("copy");
+
+        input.remove();
+
+        if (!success) {
+            throw new Error("Copy failed");
+        }
+
+    }
+
+
+    document.querySelectorAll("[data-copy-ip]").forEach(button => {
+
+        button.addEventListener("click", async () => {
+
+            try {
+
+                await copyText(CONFIG.serverIP);
+
+                showToast("✓ Server IP copied!");
+
+            } catch {
+
+                showToast("Server IP: " + CONFIG.serverIP);
+
+            }
+
+        });
+
+    });
+
+
+    /* ========================================
+       7. MOBILE NAVIGATION
+    ======================================== */
+
+    const menuButton = document.getElementById("menu-toggle");
+
+    const navLinks = document.getElementById("nav-links");
+
+
+    function closeMenu() {
+
+        if (!menuButton || !navLinks) return;
+
+        menuButton.classList.remove("active");
+
+        navLinks.classList.remove("open");
+
+    }
+
+
+    if (menuButton && navLinks) {
+
+        menuButton.addEventListener("click", () => {
+
+            menuButton.classList.toggle("active");
+
+            navLinks.classList.toggle("open");
+
+        });
+
+
+        navLinks.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", closeMenu);
+
+        });
+
+
+        document.addEventListener("click", event => {
+
+            if (
+                !menuButton.contains(event.target) &&
+                !navLinks.contains(event.target)
+            ) {
+
+                closeMenu();
+
+            }
+
+        });
+
+    }
+
+
+    /* ========================================
+       8. SMOOTH SCROLLING
+    ======================================== */
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+        link.addEventListener("click", event => {
+
+            const targetID = link.getAttribute("href");
+
+            if (!targetID || targetID === "#") return;
+
+            const target = document.querySelector(targetID);
+
+            if (!target) return;
+
+            event.preventDefault();
+
+            target.scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "start"
+
+            });
+
+        });
+
+    });
+
+
+    /* ========================================
+       9. SCROLL PROGRESS BAR
+    ======================================== */
+
+    const progressBar = document.getElementById("progress-bar");
+
+
+    function updateProgress() {
+
+        if (!progressBar) return;
+
+        const scrollTop = window.scrollY;
+
+        const totalHeight =
+            document.documentElement.scrollHeight -
+            window.innerHeight;
+
+        const progress = totalHeight > 0
+            ? (scrollTop / totalHeight) * 100
+            : 0;
+
+        progressBar.style.width = progress + "%";
+
+    }
+
+
+    /* ========================================
+       10. BACK TO TOP
+    ======================================== */
+
+    const backToTop = document.getElementById("back-to-top");
+
+
+    function updateBackToTop() {
+
+        if (!backToTop) return;
+
+        backToTop.classList.toggle(
+            "show",
+            window.scrollY > 400
+        );
+
+    }
+
+
+    if (backToTop) {
+
+        backToTop.addEventListener("click", () => {
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: "smooth"
+
+            });
+
+        });
+
+    }
+
+
+    window.addEventListener("scroll", () => {
+
+        updateProgress();
+
+        updateBackToTop();
+
+    }, { passive: true });
+
+
+    updateProgress();
+
+    updateBackToTop();
+
+
+    /* ========================================
+       11. SCROLL REVEAL ANIMATIONS
+    ======================================== */
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(
+
+            (entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -30px 0px"
+            }
+
+        );
+
+
+        revealElements.forEach(element => {
+
+            observer.observe(element);
+
+        });
+
+    } else {
+
+        revealElements.forEach(element => {
+
+            element.classList.add("visible");
+
+        });
+
+    }
+
+
+    /* ========================================
+       12. PLAYER CARDS WITH CUSTOM PNG
+    ======================================== */
+
+    const playersGrid = document.getElementById("players-grid");
+
+
+    if (playersGrid) {
+
+        playersGrid.innerHTML = "";
+
+        CONFIG.players.forEach(player => {
+
+            const card = document.createElement("article");
+
+            card.className = "player-card reveal";
+
+
+            // PLAYER IMAGE
+
+            const avatar = document.createElement("img");
+
+            avatar.src = player.image;
+
+            avatar.alt = player.name;
+
+            avatar.loading = "lazy";
+
+
+            avatar.onerror = () => {
+
+                avatar.onerror = null;
+
+                avatar.src =
+                    "https://placehold.co/100x100/e8f6ff/0874c5?text=MC";
+
+            };
+
+
+            // PLAYER NAME
+
+            const name = document.createElement("strong");
+
+            name.textContent = player.name;
+
+
+            // PLAYER ROLE
+
+            const role = document.createElement("small");
+
+            role.textContent = "PLAYER";
+
+
+            card.appendChild(avatar);
+
+            card.appendChild(name);
+
+            card.appendChild(role);
+
+
+            playersGrid.appendChild(card);
+
+
+            // Animate newly generated card
+
+            requestAnimationFrame(() => {
+
+                card.classList.add("visible");
+
+            });
+
+        });
+
+    }
+
+
+    /* ========================================
+       13. STAFF CARDS WITH CUSTOM PNG
+    ======================================== */
+
+    const staffGrid = document.getElementById("staff-grid");
+
+
+    if (staffGrid) {
+
+        staffGrid.innerHTML = "";
+
+        CONFIG.staff.forEach(member => {
+
+            const card = document.createElement("article");
+
+            card.className = "staff-card";
+
+
+            const avatar = document.createElement("img");
+
+            avatar.src = member.image;
+
+            avatar.alt = member.name;
+
+            avatar.loading = "lazy";
+
+
+            avatar.onerror = () => {
+
+                avatar.onerror = null;
+
+                avatar.src =
+                    "https://placehold.co/100x100/e8f6ff/0874c5?text=MC";
+
+            };
+
+
+            const name = document.createElement("strong");
+
+            name.textContent = member.name;
+
+
+            const role = document.createElement("small");
+
+            role.textContent = member.role;
+
+
+            card.appendChild(avatar);
+
+            card.appendChild(name);
+
+            card.appendChild(role);
+
+
+            staffGrid.appendChild(card);
+
+        });
+
+    }
+
+
+    /* ========================================
+       14. JAVA / BEDROCK SWITCH
+    ======================================== */
+
+    const editionTabs = document.querySelectorAll(".edition-tab");
+
+    const joinIP = document.getElementById("join-ip");
+
+    const joinServerIP = document.getElementById("join-server-ip");
+
+    const portLabel = document.getElementById("join-port-label");
+
+    const joinSteps = document.getElementById("join-steps");
+
+
+    function updateEdition(selectedEdition) {
+
+        editionTabs.forEach(tab => {
+
+            tab.classList.toggle(
+                "active",
+                tab.dataset.edition === selectedEdition
+            );
+
+        });
+
+
+        const port = selectedEdition === "bedrock"
+            ? CONFIG.bedrockPort
+            : CONFIG.javaPort;
+
+
+        if (joinIP) {
+
+            joinIP.textContent = CONFIG.serverIP + ":" + port;
+
+        }
+
+
+        if (joinServerIP) {
+
+            joinServerIP.textContent = CONFIG.serverIP;
+
+        }
+
+
+        if (portLabel) {
+
+            portLabel.textContent = "PORT: " + port;
+
+        }
+
+
+        if (joinSteps) {
+
+            const descriptions = joinSteps.querySelectorAll(
+                ".join-step p"
+            );
+
+
+            const messages = selectedEdition === "bedrock"
+
+                ? [
+                    "Open Minecraft Bedrock Edition.",
+                    "Go to Play, then Servers and select Add Server.",
+                    CONFIG.serverIP,
+                    "Enter port " + CONFIG.bedrockPort +
+                    " and connect if Bedrock support is enabled."
+                ]
+
+                : [
+                    "Launch Minecraft Java Edition.",
+                    "Go to Multiplayer and select Add Server.",
+                    CONFIG.serverIP + ":" + CONFIG.javaPort,
+                    "Save the server and connect to start playing."
+                ];
+
+
+            descriptions.forEach((description, index) => {
+
+                if (messages[index]) {
+
+                    description.textContent = messages[index];
+
+                }
+
+            });
+
+        }
+
+    }
+
+
+    editionTabs.forEach(tab => {
+
+        tab.addEventListener("click", () => {
+
+            updateEdition(tab.dataset.edition);
+
+        });
+
+    });
+
+
+    /* ========================================
+       15. FAQ ACCORDION
+    ======================================== */
+
+    const faqItems = document.querySelectorAll(".faq-item");
+
+
+    faqItems.forEach(item => {
+
+        const question = item.querySelector(".faq-question");
+
+        if (!question) return;
+
+
+        question.addEventListener("click", () => {
+
+            const wasOpen = item.classList.contains("open");
+
+
+            faqItems.forEach(other => {
+
+                other.classList.remove("open");
+
+                const otherQuestion =
+                    other.querySelector(".faq-question");
+
+                if (otherQuestion) {
+
+                    otherQuestion.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+
+                }
+
+            });
+
+
+            if (!wasOpen) {
+
+                item.classList.add("open");
+
+                question.setAttribute(
+                    "aria-expanded",
+                    "true"
+                );
+
+            }
+
+        });
+
+        question.setAttribute("aria-expanded", "false");
+
+    });
+
+
+    /* ========================================
+       16. ACTIVE NAVIGATION LINK
+    ======================================== */
+
+    const sections = document.querySelectorAll(
+        "main section[id]"
+    );
+
+    const navAnchors = document.querySelectorAll(
+        '.nav-links a[href^="#"]'
+    );
+
+
+    if ("IntersectionObserver" in window) {
+
+        const sectionObserver = new IntersectionObserver(
+
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (!entry.isIntersecting) return;
+
+                    navAnchors.forEach(link => {
+
+                        link.classList.toggle(
+                            "active",
+                            link.getAttribute("href") ===
+                            "#" + entry.target.id
+                        );
+
+                    });
+
+                });
+
+            },
+
+            {
+                rootMargin: "-30% 0px -60% 0px"
+            }
+
+        );
+
+
+        sections.forEach(section => {
+
+            sectionObserver.observe(section);
+
+        });
+
+    }
+
+
+    /* ========================================
+       17. SKY BLUE PARTICLE ANIMATION
+       FULL WEBSITE PARTICLES
+    ======================================== */
+
+    const particleCanvas = document.createElement("canvas");
+
+    particleCanvas.id = "website-particles";
+
+    particleCanvas.style.cssText = `
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 999;
+        opacity: 0.75;
+    `;
+
+
+    document.body.appendChild(particleCanvas);
+
+
+    const ctx = particleCanvas.getContext("2d");
+
+
+    let particles = [];
+
+    let width = window.innerWidth;
+
+    let height = window.innerHeight;
+
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+
+    const particleCount = reducedMotion
+        ? 0
+        : width < 600 ? 32 : 65;
+
+
+    class Particle {
+
+        constructor() {
+
+            this.reset(true);
+
+        }
+
+
+        reset(initial = false) {
+
+            this.x = Math.random() * width;
+
+            this.y = initial
+                ? Math.random() * height
+                : height + Math.random() * 30;
+
+            this.size = Math.random() * 2.5 + 0.7;
+
+            this.speedX = (Math.random() - 0.5) * 0.45;
+
+            this.speedY = -(Math.random() * 0.65 + 0.2);
+
+            this.opacity = Math.random() * 0.55 + 0.2;
+
+            this.glow = Math.random() * 8 + 5;
+
+        }
+
+
+        update() {
+
+            this.x += this.speedX;
+
+            this.y += this.speedY;
+
+
+            if (this.y < -10) {
+
+                this.reset();
+
+            }
+
+
+            if (this.x < -10) {
+
+                this.x = width + 10;
+
+            }
+
+
+            if (this.x > width + 10) {
+
+                this.x = -10;
+
+            }
+
+        }
+
+
+        draw() {
+
+            ctx.beginPath();
+
+            ctx.arc(
+                this.x,
+                this.y,
+                this.size,
+                0,
+                Math.PI * 2
+            );
+
+
+            ctx.fillStyle =
+                `rgba(60, 190, 255, ${this.opacity})`;
+
+
+            ctx.shadowBlur = this.glow;
+
+            ctx.shadowColor = "#38bdf8";
+
+            ctx.fill();
+
+            ctx.shadowBlur = 0;
+
+        }
+
+    }
+
+
+    function resizeCanvas() {
+
+        width = window.innerWidth;
+
+        height = window.innerHeight;
+
+
+        const dpr = Math.min(
+            window.devicePixelRatio || 1,
+            2
+        );
+
+
+        particleCanvas.width = width * dpr;
+
+        particleCanvas.height = height * dpr;
+
+
+        particleCanvas.style.width = width + "px";
+
+        particleCanvas.style.height = height + "px";
+
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+
+        const newCount = reducedMotion
+            ? 0
+            : width < 600 ? 32 : 65;
+
+
+        while (particles.length < newCount) {
+
+            particles.push(new Particle());
+
+        }
+
+
+        particles.length = newCount;
+
+    }
+
+
+    function animateParticles() {
+
+        ctx.clearRect(0, 0, width, height);
+
+
+        particles.forEach(particle => {
+
+            particle.update();
+
+            particle.draw();
+
+        });
+
+
+        // Draw subtle connecting lines
+
+        ctx.lineWidth = 0.5;
+
+
+        for (let i = 0; i < particles.length; i++) {
+
+            for (let j = i + 1; j < particles.length; j++) {
+
+                const dx = particles[i].x - particles[j].x;
+
+                const dy = particles[i].y - particles[j].y;
+
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+
+                if (distance < 105) {
+
+                    ctx.beginPath();
+
+                    ctx.moveTo(
+                        particles[i].x,
+                        particles[i].y
+                    );
+
+                    ctx.lineTo(
+                        particles[j].x,
+                        particles[j].y
+                    );
+
+
+                    ctx.strokeStyle =
+                        `rgba(56, 189, 248, ${
+                            0.12 * (1 - distance / 105)
+                        })`;
+
+
+                    ctx.stroke();
+
+                }
+
+            }
+
+        }
+
+
+        requestAnimationFrame(animateParticles);
+
+    }
+
+
+    resizeCanvas();
+
+    animateParticles();
+
+
+    window.addEventListener("resize", resizeCanvas);
+
+
+    /* ========================================
+       18. FINISHED
+    ======================================== */
+
+    console.log(
+        "%c ETERNALS SMP WEBSITE LOADED ",
+        "background:#079de8;color:white;font-size:16px;padding:10px;"
+    );
+
+});

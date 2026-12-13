@@ -1,0 +1,810 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eaf7ff">
+
+    <title>Eternals SMP | Your World. Your Legacy.</title>
+    <meta name="description" content="Join Eternals SMP, explore a world of adventures, build with friends and create your own Minecraft story.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="progress-bar" id="progress-bar"></div>
+
+<!-- NAVBAR -->
+<header class="header">
+    <nav class="navbar container">
+
+        <a href="#home" class="logo">
+            <span class="logo-symbol">✦</span>
+            ETERNALS<span class="logo-blue">SMP</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-links" id="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#builds">Builds</a>
+            <a href="#events">Events</a>
+            <a href="#players">Players</a>
+            <a href="#join">How to Join</a>
+        </div>
+
+        <a href="#join" class="button nav-join">Join Server <span>↗</span></a>
+
+    </nav>
+</header>
+
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div class="hero-background"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-particles" id="hero-particles"></div>
+
+    <div class="container hero-content reveal">
+
+        <div class="hero-label">
+            <span class="label-dot"></span>
+            WELCOME TO THE WORLD OF ETERNALS
+        </div>
+
+        <h1>
+            YOUR WORLD.<br>
+            YOUR <span>LEGACY.</span>
+        </h1>
+
+        <p>
+            A world full of adventures, friendships and endless possibilities.
+            Your story begins here.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#join" class="button primary-button">
+                Explore the Server <span>→</span>
+            </a>
+
+            <a href="#about" class="button outline-button">
+                Discover More
+            </a>
+        </div>
+
+        <div class="hero-address">
+
+            <div class="address-icon">⌘</div>
+
+            <div class="address-info">
+                <small>SERVER IP ADDRESS</small>
+                <strong id="hero-ip">Eternals-smp.aternos.me</strong>
+            </div>
+
+            <button class="copy-button" data-copy-ip>
+                Copy IP
+            </button>
+
+        </div>
+
+        <div class="hero-tags">
+            <span>⚔ Survival</span>
+            <span>✦ Community</span>
+            <span>◈ Adventure</span>
+        </div>
+
+    </div>
+
+    <a href="#about" class="scroll-indicator">
+        <span>SCROLL TO EXPLORE</span>
+        <b>↓</b>
+    </a>
+
+</section>
+
+
+<!-- SERVER STATUS -->
+<section class="status-section">
+    <div class="container status-grid">
+
+        <div class="status-item">
+            <span class="status-icon">●</span>
+            <div>
+                <small>SERVER STATUS</small>
+                <strong id="server-status">Check connection</strong>
+            </div>
+        </div>
+
+        <div class="status-item">
+            <span class="status-icon">⚔</span>
+            <div>
+                <small>GAME MODE</small>
+                <strong>Survival SMP</strong>
+            </div>
+        </div>
+
+        <div class="status-item">
+            <span class="status-icon">◈</span>
+            <div>
+                <small>SERVER EDITION</small>
+                <strong id="server-edition">Java Edition</strong>
+            </div>
+        </div>
+
+        <div class="status-item">
+            <span class="status-icon">✦</span>
+            <div>
+                <small>COMMUNITY</small>
+                <strong>ETERNALS Players</strong>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+<section class="section container" id="about">
+
+    <div class="about-grid">
+
+        <div class="about-image reveal">
+            <img src="images/about.png" alt="Eternals SMP Minecraft world">
+
+            <div class="image-caption">
+                <span>✦</span>
+                <div>
+                    <strong>YOUR NEXT ADVENTURE</strong>
+                    <small>BEGINS RIGHT HERE</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-content reveal">
+
+            <span class="eyebrow">DISCOVER ETERNALS SMP</span>
+
+            <h2>
+                MORE THAN A<br>
+                <span>MINECRAFT SERVER.</span>
+            </h2>
+
+            <p>
+                ETERNALS SMP is a place where every player has a story
+                to tell. Explore new places, create amazing builds,
+                make friends and experience adventures together.
+            </p>
+
+            <p>
+                Whether you love exploring, building or competing,
+                there is always something waiting for you.
+            </p>
+
+            <a href="#features" class="text-link">
+                Discover our world <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+<section class="section features-section" id="features">
+
+    <div class="container">
+
+        <div class="section-heading center reveal">
+            <span class="eyebrow">WHAT MAKES US SPECIAL</span>
+            <h2>EXPLORE THE <span>EXPERIENCE.</span></h2>
+            <p>Everything that makes your journey memorable.</p>
+        </div>
+
+        <div class="features-grid">
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">⚔</div>
+                <h3>Survival Adventure</h3>
+                <p>Explore the world, collect resources and create your own survival journey.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">🏰</div>
+                <h3>Creative Building</h3>
+                <p>Turn your imagination into incredible structures and beautiful bases.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">🏆</div>
+                <h3>Community Events</h3>
+                <p>Take part in exciting events, competitions and server activities.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">🛡</div>
+                <h3>Fair Gameplay</h3>
+                <p>Enjoy a respectful community where everyone gets a chance to play.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">🌍</div>
+                <h3>Explore Together</h3>
+                <p>Discover new places and share unforgettable moments with friends.</p>
+            </article>
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">💎</div>
+                <h3>Your Own Story</h3>
+                <p>Build your legacy and become part of the Eternals SMP world.</p>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BUILDS -->
+<section class="section container" id="builds">
+
+    <div class="section-heading reveal">
+        <span class="eyebrow">BUILT WITH PASSION</span>
+        <h2>THE WORLD OF <span>ETERNALS</span>.</h2>
+        <p>A glimpse of the creativity inside our Minecraft world.</p>
+    </div>
+
+    <div class="builds-grid">
+
+        <article class="build-card build-large reveal">
+            <img src="images/build1.jpg" alt="Minecraft castle">
+            <div class="build-overlay">
+                <span>01 / COMMUNITY BUILDS</span>
+                <h3>The Kingdom</h3>
+            </div>
+        </article>
+
+        <article class="build-card reveal">
+            <img src="images/build2.png" alt="Minecraft village">
+            <div class="build-overlay">
+                <span>02 / EXPLORATION</span>
+                <h3>Hidden Village</h3>
+            </div>
+        </article>
+
+        <article class="build-card reveal">
+            <img src="images/build3.png" alt="Minecraft fantasy base">
+            <div class="build-overlay">
+                <span>03 / SURVIVAL</span>
+                <h3>Dream Base</h3>
+            </div>
+        </article>
+
+        <article class="build-card reveal">
+            <img src="images/build4.png" alt="Minecraft landscape">
+            <div class="build-overlay">
+                <span>04 / ADVENTURE</span>
+                <h3>New Horizons</h3>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- VIDEOS -->
+<section class="section videos-section" id="videos">
+
+    <div class="container">
+
+        <div class="section-heading center reveal">
+            <span class="eyebrow">WATCH OUR JOURNEY</span>
+            <h2>THE LATEST <span>VIDEOS.</span></h2>
+            <p>Discover our latest videos and server moments.</p>
+        </div>
+
+        <div class="videos-grid">
+
+            <article class="video-card reveal">
+                <div class="video-frame">
+                    <iframe
+                        src="https://www.youtube.com/embed/_OLJq27Q2hs?si=zOPep97H4P9_V0D-" 
+                        title="Eternals SMP Video One"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="video-info">
+                    <span>FEATURED VIDEO</span>
+                    <h3>The Beginning of Our Journey</h3>
+                </div>
+            </article>
+
+            <article class="video-card reveal">
+                <div class="video-frame">
+                    <iframe
+                        src="https://www.youtube.com/embed/ArTlM0qAY1g?si=o0Ss9AShoGCHvR6L"
+                        title="Eternals SMP Video Two"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="video-info">
+                    <span>SERVER MOMENTS</span>
+                    <h3>Adventures Inside ETERNALS SMP</h3>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="center-button">
+            <a href="https://youtube.com/@btwfenix?si=ii6DrOYKBFnl-fHH" target="_blank" rel="noopener" class="button primary-button">
+                Visit YouTube Channel →
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LIVE STREAM -->
+<section class="section container" id="live">
+
+    <div class="live-box reveal">
+
+        <div class="live-image">
+            <img src="images/live.jpg" alt="Eternals SMP live stream">
+            <span class="live-badge">● LIVE STREAM</span>
+        </div>
+
+        <div class="live-content">
+
+            <span class="eyebrow">DON'T MISS THE ACTION</span>
+
+            <h2>WATCH THE<br><span>ADVENTURE LIVE.</span></h2>
+
+            <p>
+                Join us during streams, special events and
+                exciting moments from the Eternals SMP world.
+            </p>
+
+            <a href="https://www.youtube.com/live/ZiA0im8bjSk?si=lkZeboSJjsLq6uao" target="_blank" rel="noopener" class="button primary-button">
+                Watch on YouTube →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EVENTS -->
+<section class="section events-section" id="events">
+
+    <div class="container">
+
+        <div class="section-heading center reveal">
+            <span class="eyebrow">SOMETHING IS ALWAYS HAPPENING</span>
+            <h2>EVENTS & <span>TOURNAMENTS.</span></h2>
+            <p>Bring your skills, creativity and competitive spirit.</p>
+        </div>
+
+        <div class="events-grid">
+
+            <article class="event-card reveal">
+                <div class="event-icon">⚔</div>
+                <span class="event-type">COMPETITION</span>
+                <h3>PvP Tournament</h3>
+                <p>Challenge other players and prove your skills in the arena.</p>
+                <span class="event-status">Details announced in community</span>
+            </article>
+
+            <article class="event-card reveal">
+                <div class="event-icon">🏗</div>
+                <span class="event-type">CREATIVITY</span>
+                <h3>Build Competition</h3>
+                <p>Show your creativity and build something truly unforgettable.</p>
+                <span class="event-status">Details announced in community</span>
+            </article>
+
+            <article class="event-card reveal">
+                <div class="event-icon">🎯</div>
+                <span class="event-type">COMMUNITY</span>
+                <h3>Community Challenges</h3>
+                <p>Take on fun challenges and enjoy the adventure together.</p>
+                <span class="event-status">Details announced in community</span>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PLAYERS -->
+<section class="section container" id="players">
+
+    <div class="section-heading reveal">
+        <span class="eyebrow">THE PEOPLE BEHIND THE WORLD</span>
+        <h2>MEET OUR <span>COMMUNITY.</span></h2>
+        <p>Every player makes the Eternals SMP world special.</p>
+    </div>
+
+    <div class="players-grid" id="players-grid"></div>
+
+</section>
+
+
+<!-- OWNER -->
+<section class="owner-section">
+
+    <div class="owner-background"></div>
+
+    <div class="container owner-content reveal">
+
+        <div class="owner-avatar">
+            <img src="images/owner.jpg" alt="Eternals SMP owner">
+        </div>
+
+        <div class="owner-info">
+            <span class="owner-label">✦ THE PERSON BEHIND THE VISION</span>
+            <h2 id="owner-name">YOUR NAME</h2>
+            <p>FOUNDER & OWNER OF ETERNALS SMP</p>
+            <small>BUILDING A WORLD. CREATING A LEGACY.</small>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STAFF -->
+<section class="section container" id="staff">
+
+    <div class="section-heading center reveal">
+        <span class="eyebrow">THE TEAM</span>
+        <h2>MEET THE <span>STAFF.</span></h2>
+        <p>The people helping keep our community running.</p>
+    </div>
+
+    <div class="staff-grid" id="staff-grid"></div>
+
+</section>
+
+
+<!-- HOW TO JOIN -->
+<section class="section join-section" id="join">
+
+    <div class="container">
+
+        <div class="section-heading center reveal">
+            <span class="eyebrow">YOUR ADVENTURE STARTS HERE</span>
+            <h2>HOW TO <span>JOIN ETERNALS?</span></h2>
+            <p>Follow these simple steps to enter our world.</p>
+        </div>
+
+        <div class="edition-tabs reveal">
+            <button class="edition-tab active" data-edition="java">
+                Java Edition
+            </button>
+
+            <button class="edition-tab" data-edition="bedrock">
+                Bedrock Edition
+            </button>
+        </div>
+
+        <div class="join-card reveal">
+
+            <div class="join-steps" id="join-steps">
+
+                <div class="join-step">
+                    <span>01</span>
+                    <div>
+                        <h3>Open Minecraft</h3>
+                        <p>Launch Minecraft and go to Multiplayer.</p>
+                    </div>
+                </div>
+
+                <div class="join-step">
+                    <span>02</span>
+                    <div>
+                        <h3>Add Server</h3>
+                        <p>Select Add Server and enter the server address.</p>
+                    </div>
+                </div>
+
+                <div class="join-step">
+                    <span>03</span>
+                    <div>
+                        <h3>Enter Server IP</h3>
+                        <p id="join-ip">Eternals-smp.aternos.me</p>
+                    </div>
+                </div>
+
+                <div class="join-step">
+                    <span>04</span>
+                    <div>
+                        <h3>Join the Adventure</h3>
+                        <p>Save the server and connect to begin playing.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="join-address">
+
+                <small>YOUR SERVER ADDRESS</small>
+
+                <strong id="join-server-ip">Eternals-smp.aternos.me</strong>
+
+                <button class="button" data-copy-ip>
+                    Copy Server IP
+                </button>
+
+                <small id="join-port-label">PORT: 55627</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RULES -->
+<section class="section container" id="rules">
+
+    <div class="section-heading reveal">
+        <span class="eyebrow">PLAY FAIR. RESPECT EVERYONE.</span>
+        <h2>SERVER <span>RULES.</span></h2>
+        <p>Help us keep Eternals SMP welcoming and enjoyable.</p>
+    </div>
+
+    <div class="rules-grid">
+
+        <article class="rule-card reveal">
+            <span>01</span>
+            <div>
+                <h3>Respect Everyone</h3>
+                <p>Treat all players with kindness. Harassment and hate are not welcome.</p>
+            </div>
+        </article>
+
+        <article class="rule-card reveal">
+            <span>02</span>
+            <div>
+                <h3>No Cheating</h3>
+                <p>Do not use unfair hacks, cheats or prohibited advantages.</p>
+            </div>
+        </article>
+
+        <article class="rule-card reveal">
+            <span>03</span>
+            <div>
+                <h3>No Griefing</h3>
+                <p>Respect other players' builds and property.</p>
+            </div>
+        </article>
+
+        <article class="rule-card reveal">
+            <span>04</span>
+            <div>
+                <h3>Follow Staff Instructions</h3>
+                <p>Listen to moderators and follow official server announcements.</p>
+            </div>
+        </article>
+
+        <article class="rule-card reveal">
+            <span>05</span>
+            <div>
+                <h3>No Spam</h3>
+                <p>Keep chat friendly and avoid repeated messages or advertising.</p>
+            </div>
+        </article>
+
+        <article class="rule-card reveal">
+            <span>06</span>
+            <div>
+                <h3>Play Fair</h3>
+                <p>Follow event rules and respect other players during competitions.</p>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- FAQ -->
+<section class="section faq-section" id="faq">
+
+    <div class="container faq-container">
+
+        <div class="section-heading center reveal">
+            <span class="eyebrow">NEED SOME HELP?</span>
+            <h2>FREQUENTLY <span>ASKED QUESTIONS.</span></h2>
+            <p>Some answers before you begin your adventure.</p>
+        </div>
+
+        <div class="faq-list">
+
+            <article class="faq-item reveal">
+                <button class="faq-question">
+                    What is Eternals SMP?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    Eternals SMP is a Minecraft survival multiplayer community where players can explore, build and enjoy adventures together.
+                </div>
+            </article>
+
+            <article class="faq-item reveal">
+                <button class="faq-question">
+                    How can I join the server?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    Open Minecraft Multiplayer, add the server address shown in the How to Join section and connect.
+                </div>
+            </article>
+
+            <article class="faq-item reveal">
+                <button class="faq-question">
+                    Is the server available on Bedrock?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    Check the server edition information above. Bedrock access must be enabled by the server owner.
+                </div>
+            </article>
+
+            <article class="faq-item reveal">
+                <button class="faq-question">
+                    How can I become a staff member?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    Follow official community announcements for staff recruitment information.
+                </div>
+            </article>
+
+            <article class="faq-item reveal">
+                <button class="faq-question">
+                    Where can I find server updates?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    Follow the official community links for updates, announcements and event information.
+                </div>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COMMUNITY CTA -->
+<section class="community-section">
+
+    <div class="container community-content reveal">
+
+        <span class="eyebrow">BECOME PART OF OUR WORLD</span>
+
+        <h2>YOUR NEXT STORY<br>STARTS <span>HERE.</span></h2>
+
+        <p>
+            Join the adventure, meet new friends
+            and create your own Eternals SMP legacy.
+        </p>
+
+        <div class="community-actions">
+            <a href="#join" class="button primary-button">Join the Server →</a>
+
+            <a
+                href="https://discord.gg/2JExghAaA"
+                id="discord-link"
+                target="_blank"
+                rel="noopener"
+                class="button discord-button">
+                Join Discord
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <a href="#home" class="logo">
+                    ✦ ETERNALS<span class="logo-blue">SMP</span>
+                </a>
+
+                <p>
+                    A world of adventures, friendships
+                    and unforgettable memories.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h4>EXPLORE</h4>
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#builds">Builds</a>
+                <a href="#events">Events</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>COMMUNITY</h4>
+                <a href="#players">Players</a>
+                <a href="#staff">Staff</a>
+                <a href="#rules">Rules</a>
+                <a href="#faq">FAQ</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>CONNECT</h4>
+                <a href="https://youtube.com/@btwfenix?si=ii6DrOYKBFnl-fHH" target="_blank" rel="noopener">YouTube</a>
+                <a href="https://discord.gg/2JExghAaA" id="footer-discord" target="_blank" rel="noopener">Discord</a>
+                <a href="#join">Join Server</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> Eternals SMP. All rights reserved.</p>
+            <a href="#home">BACK TO TOP ↑</a>
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    ↑
+</button>
+
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
