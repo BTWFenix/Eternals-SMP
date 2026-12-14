@@ -8,7 +8,9 @@ from email.message import EmailMessage
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
-from urllib.parse import unquote, urlsplit
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote, unquote, urlsplit
+from urllib.request import Request, urlopen
 
 
 ROOT = Path(__file__).resolve().parent
@@ -36,7 +38,14 @@ def load_local_config():
     if not config_path.is_file():
         return
 
-    allowed_keys = {"SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASSWORD", "APPLICATION_EMAIL"}
+    allowed_keys = {
+        "EMAIL_PROVIDER",
+        "SMTP_HOST",
+        "SMTP_PORT",
+        "SMTP_USER",
+        "SMTP_PASSWORD",
+        "APPLICATION_EMAIL",
+    }
 
     for line in config_path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
@@ -52,11 +61,54 @@ def load_local_config():
 
 
 def send_application(application):
+    provider = os.environ.get("EMAIL_PROVIDER", "smtp").strip().lower()
+    recipient = os.environ.get("APPLICATION_EMAIL", APPLICATION_EMAIL)
+
+    if provider == "formsubmit":
+        submission = {
+            **application,
+            "_replyto": application["email"],
+            "_subject": "New Eternals SMP recording-server application",
+        }
+        request = Request(
+            "https://formsubmit.co/ajax/" + quote(recipient, safe=""),
+            data=json.dumps(submission).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+            },
+            method="POST",
+        )
+
+        try:
+            with urlopen(request, timeout=20) as response:
+                result = json.loads(response.read().decode("utf-8"))
+        except HTTPError as error:
+            raise RuntimeError(
+                "Email service returned HTTP %s. Check that the recipient completed FormSubmit's email activation."
+                % error.code
+            ) from error
+        except (URLError, TimeoutError) as error:
+            raise RuntimeError("Could not connect to the email service. Please try again later.") from error
+        except (UnicodeDecodeError, json.JSONDecodeError) as error:
+            raise RuntimeError("Email service returned an unexpected response.") from error
+
+        if not isinstance(result, dict):
+            raise RuntimeError("Email service returned an unexpected response.")
+
+        if result.get("success") not in (True, "true"):
+            raise RuntimeError(
+                result.get("message", "Email service did not accept the application.")
+            )
+        return
+
+    if provider != "smtp":
+        raise RuntimeError("EMAIL_PROVIDER must be set to 'smtp' or 'formsubmit'.")
+
     smtp_host = os.environ.get("SMTP_HOST", "smtp.gmail.com")
     smtp_port = int(os.environ.get("SMTP_PORT", "587"))
     smtp_user = os.environ.get("SMTP_USER", APPLICATION_EMAIL)
     smtp_password = os.environ.get("SMTP_PASSWORD", "")
-    recipient = os.environ.get("APPLICATION_EMAIL", APPLICATION_EMAIL)
 
     if not smtp_password:
         raise RuntimeError("Gmail App Password missing. Add SMTP_PASSWORD to the local .env file and restart the server.")
