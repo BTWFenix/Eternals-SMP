@@ -28,6 +28,12 @@ const CONFIG = {
 
     bedrockPort: "55627",
 
+    recordingIP: "Eternals-smp.aternos.me",
+
+    recordingPort: "55627",
+
+    applicationEmail: "fenixverse0@email.com",
+
     owner: "Farhan",
 
     discord: "https://discord.gg/2JExghAaA",
@@ -41,32 +47,56 @@ const CONFIG = {
 
         {
             name: "BTWFenix",
-            image: "images/players/farhan.png"
+            image: "images/players/farhan.png",
+            role: "CONTENT CREATOR",
+            about: "The Eternals SMP owner who shares the server's adventures.",
+            specialty: "Video creation",
+            playstyle: "Creative and community-focused"
         },
 
         {
-            name: "Draven",
-            image: "images/players/player1.png"
+            name: "Draven1552",
+            image: "images/players/player1.png",
+            role: "PVPER",
+            about: "A combat-focused player who enjoys testing their skills.",
+            specialty: "PvP and arena fights",
+            playstyle: "Competitive"
         },
 
         {
             name: "PlayerTwo",
-            image: "images/players/player2.png"
+            image: "images/players/player2.png",
+            role: "BUILDER",
+            about: "A creative member who helps shape the world.",
+            specialty: "Base and town builds",
+            playstyle: "Creative"
         },
 
         {
             name: "PlayerThree",
-            image: "images/players/player3.png"
+            image: "images/players/player3.png",
+            role: "MINER",
+            about: "A resource gatherer who helps keep the community supplied.",
+            specialty: "Mining and resource runs",
+            playstyle: "Prepared and methodical"
         },
 
         {
             name: "PlayerFour",
-            image: "images/players/player4.png"
+            image: "images/players/player4.png",
+            role: "EXPLORER",
+            about: "An adventurer who enjoys discovering new places.",
+            specialty: "Exploration",
+            playstyle: "Curious and adventurous"
         },
 
         {
             name: "PlayerFive",
-            image: "images/players/player5.png"
+            image: "images/players/player5.png",
+            role: "REDSTONE ENGINEER",
+            about: "A technical player who enjoys useful contraptions.",
+            specialty: "Redstone builds",
+            playstyle: "Inventive"
         }
 
     ],
@@ -123,6 +153,17 @@ document.addEventListener("DOMContentLoaded", () => {
         element.textContent = CONFIG.serverIP;
 
     });
+
+    const recordingIP = document.getElementById("recording-ip");
+    const recordingPortLabel = document.getElementById("recording-port-label");
+
+    if (recordingIP) {
+        recordingIP.textContent = CONFIG.recordingIP;
+    }
+
+    if (recordingPortLabel) {
+        recordingPortLabel.textContent = "PORT: " + CONFIG.recordingPort;
+    }
 
 
     const edition = document.getElementById("server-edition");
@@ -252,9 +293,104 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
+    document.querySelectorAll("[data-copy-recording-ip]").forEach(button => {
+
+        button.addEventListener("click", async () => {
+
+            const address = CONFIG.recordingPort
+                ? CONFIG.recordingIP + ":" + CONFIG.recordingPort
+                : CONFIG.recordingIP;
+
+            try {
+
+                await copyText(address);
+
+                showToast("✓ Recording server address copied!");
+
+            } catch {
+
+                showToast("Recording server: " + address);
+
+            }
+
+        });
+
+    });
+
 
     /* ========================================
-       7. MOBILE NAVIGATION
+       7. RECORDING SERVER APPLICATION
+    ======================================== */
+
+    const recordingForm = document.getElementById("recording-form");
+    const applicationSubmit = document.getElementById("application-submit");
+    const formMessage = document.getElementById("form-message");
+
+    if (recordingForm && applicationSubmit && formMessage) {
+
+        recordingForm.action =
+            "https://formsubmit.co/ajax/" + CONFIG.applicationEmail;
+
+        recordingForm.addEventListener("submit", async event => {
+
+            event.preventDefault();
+
+            if (!recordingForm.reportValidity()) return;
+
+            applicationSubmit.disabled = true;
+            applicationSubmit.textContent = "Sending application...";
+            formMessage.textContent = "";
+            formMessage.classList.remove("error");
+
+            try {
+
+                const response = await fetch(recordingForm.action, {
+                    headers: {
+                        "Content-Type": "application/json",
+                        Accept: "application/json"
+                    },
+                    method: "POST",
+                    body: JSON.stringify({
+                        ...Object.fromEntries(new FormData(recordingForm).entries()),
+                        _replyto: document.getElementById("app-email").value
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error("Email service returned HTTP " + response.status);
+                }
+
+                const result = await response.json();
+
+                if (result.success !== true && result.success !== "true") {
+                    throw new Error(result.message || "Email service could not accept the application.");
+                }
+
+                recordingForm.reset();
+                formMessage.textContent =
+                    "Your application was submitted. If this is your first submission, check the recipient inbox for FormSubmit's activation email.";
+
+            } catch (error) {
+
+                console.error("Recording application could not be sent:", error);
+                formMessage.textContent =
+                    "We couldn't send your application right now. Please try again later.";
+                formMessage.classList.add("error");
+
+            } finally {
+
+                applicationSubmit.disabled = false;
+                applicationSubmit.textContent = "Submit Application →";
+
+            }
+
+        });
+
+    }
+
+
+    /* ========================================
+       8. MOBILE NAVIGATION
     ======================================== */
 
     const menuButton = document.getElementById("menu-toggle");
@@ -472,6 +608,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const playersGrid = document.getElementById("players-grid");
 
+    function playerFallbackImage(name) {
+
+        const initials = name.replace(/[^a-z0-9]/gi, "").slice(0, 2).toUpperCase() || "MC";
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" rx="18" fill="#e8f6ff"/><text x="50" y="59" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#0874c5">${initials}</text></svg>`;
+
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+
+    }
+
 
     if (playersGrid) {
 
@@ -479,9 +624,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         CONFIG.players.forEach(player => {
 
-            const card = document.createElement("article");
+            const card = document.createElement("button");
 
             card.className = "player-card reveal";
+            card.type = "button";
+            card.setAttribute("aria-haspopup", "dialog");
+            card.setAttribute("aria-controls", "profile-modal");
+            card.setAttribute("aria-label", "View " + player.name + "'s player details");
 
 
             // PLAYER IMAGE
@@ -499,8 +648,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 avatar.onerror = null;
 
-                avatar.src =
-                    "https://placehold.co/100x100/e8f6ff/0874c5?text=MC";
+                avatar.src = playerFallbackImage(player.name);
 
             };
 
@@ -516,7 +664,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const role = document.createElement("small");
 
-            role.textContent = "PLAYER";
+            role.textContent = player.role;
 
 
             card.appendChild(avatar);
@@ -527,6 +675,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
             playersGrid.appendChild(card);
+
+            card.addEventListener("click", () => openPlayerProfile(player, card));
 
 
             // Animate newly generated card
@@ -541,9 +691,76 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
+    const profileModal = document.getElementById("profile-modal");
+    const profileClose = document.getElementById("profile-close");
+    let activePlayerCard = null;
+
+    function openPlayerProfile(player, card) {
+
+        if (!profileModal) return;
+
+        const profileImage = document.getElementById("profile-image");
+
+        profileImage.onerror = () => {
+            profileImage.onerror = null;
+            profileImage.src = playerFallbackImage(player.name);
+        };
+        profileImage.src = player.image;
+        profileImage.alt = player.name + " avatar";
+        document.getElementById("profile-name").textContent = player.name;
+        document.getElementById("profile-role").textContent = player.role;
+        document.getElementById("profile-about").textContent = player.about;
+        document.getElementById("profile-specialty").textContent = player.specialty;
+        document.getElementById("profile-playstyle").textContent = player.playstyle;
+
+        activePlayerCard = card;
+        profileModal.classList.add("open");
+        profileModal.setAttribute("aria-hidden", "false");
+        profileClose.focus();
+
+    }
+
+    function closePlayerProfile() {
+
+        if (!profileModal) return;
+
+        profileModal.classList.remove("open");
+        profileModal.setAttribute("aria-hidden", "true");
+
+        if (activePlayerCard) {
+            activePlayerCard.focus();
+            activePlayerCard = null;
+        }
+
+    }
+
+    if (profileClose) {
+        profileClose.addEventListener("click", closePlayerProfile);
+    }
+
+    if (profileModal) {
+
+        profileModal.addEventListener("click", event => {
+
+            if (event.target === profileModal) {
+                closePlayerProfile();
+            }
+
+        });
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape" && profileModal.classList.contains("open")) {
+                closePlayerProfile();
+            }
+
+        });
+
+    }
+
 
     /* ========================================
-       13. STAFF CARDS WITH CUSTOM PNG
+       14. STAFF CARDS WITH CUSTOM PNG
     ======================================== */
 
     const staffGrid = document.getElementById("staff-grid");
@@ -1075,3 +1292,5 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
 });
+
+
