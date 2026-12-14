@@ -60,7 +60,7 @@ def load_local_config():
             os.environ.setdefault(key, value)
 
 
-def send_application(application):
+def send_application(application, source_url=""):
     provider = os.environ.get("EMAIL_PROVIDER", "smtp").strip().lower()
     recipient = os.environ.get("APPLICATION_EMAIL", APPLICATION_EMAIL)
 
@@ -70,12 +70,16 @@ def send_application(application):
             "_replyto": application["email"],
             "_subject": "New Eternals SMP recording-server application",
         }
+        if source_url:
+            submission["_url"] = source_url
+
         request = Request(
-            "https://formsubmit.co/ajax/" + quote(recipient, safe=""),
+            "https://formsubmit.co/ajax/" + quote(recipient, safe="@"),
             data=json.dumps(submission).encode("utf-8"),
             headers={
                 "Content-Type": "application/json",
                 "Accept": "application/json",
+                "User-Agent": "EternalsSMP/1.0",
             },
             method="POST",
         )
@@ -259,8 +263,22 @@ class WebsiteHandler(BaseHTTPRequestHandler):
             self.send_json(400, {"error": "The additional message must be 2000 characters or fewer."})
             return
 
+        source_url = ""
+        referer = self.headers.get("Referer", "")
+        origin = self.headers.get("Origin", "")
+        request_host = self.headers.get("Host", "")
+
+        if referer:
+            referer_parts = urlsplit(referer)
+            if referer_parts.scheme == "https" and referer_parts.netloc == request_host:
+                source_url = referer
+        elif origin:
+            origin_parts = urlsplit(origin)
+            if origin_parts.scheme == "https" and origin_parts.netloc == request_host:
+                source_url = origin + "/"
+
         try:
-            send_application(application)
+            send_application(application, source_url)
         except smtplib.SMTPAuthenticationError:
             print("Application email failed: Gmail rejected SMTP credentials.")
             self.send_json(
