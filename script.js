@@ -432,6 +432,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const recordingForm = document.getElementById("recording-form");
     const applicationSubmit = document.getElementById("application-submit");
     const formMessage = document.getElementById("form-message");
+    const applicationEmail = "fenixverse0@gmail.com";
 
     if (recordingForm && applicationSubmit && formMessage) {
 
@@ -448,30 +449,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
             try {
 
-                const response = await fetch("/api/applications", {
+                const formData = Object.fromEntries(
+                    new FormData(recordingForm).entries()
+                );
+                const response = await fetch(
+                    "https://formsubmit.co/ajax/" + applicationEmail,
+                    {
                     headers: {
                         "Content-Type": "application/json",
                         Accept: "application/json"
                     },
                     method: "POST",
                     body: JSON.stringify(
-                        Object.fromEntries(new FormData(recordingForm).entries())
+                        {
+                            ...formData,
+                            _replyto: formData.email,
+                            _subject: "New Eternals SMP recording-server application",
+                            _url: window.location.href
+                        }
                     )
-                });
+                    }
+                );
 
-                const contentType = response.headers.get("content-type") || "";
+                const result = await response.json().catch(() => ({}));
 
-                if (!contentType.includes("application/json")) {
+                if (
+                    !response.ok ||
+                    (result.success !== true && result.success !== "true")
+                ) {
                     throw new Error(
-                        "Python backend nahi mil raha. PowerShell mein `python server.py` chalao aur http://127.0.0.1:8000 kholo."
-                    );
-                }
-
-                const result = await response.json();
-
-                if (!response.ok || result.success !== true) {
-                    throw new Error(
-                        result.error || "The application could not be sent. Please try again."
+                        response.status === 403
+                            ? "Pehli baar FormSubmit activation email bhejta hai. Inbox/Spam check karo; activation ke baad dobara submit karo."
+                            : result.message || "The application could not be sent. Please try again."
                     );
                 }
 
@@ -482,7 +491,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 console.error("Recording application could not be sent:", error);
                 formMessage.textContent = error instanceof TypeError
-                    ? "Application server se connect nahi ho pa raha. Website ko server.py ke through open karke dobara try karein."
+                    ? "Email service se connection nahi ho paaya. Internet connection check karke dobara try karo."
                     : error.message;
                 formMessage.classList.add("error");
 
