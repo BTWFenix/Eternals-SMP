@@ -493,6 +493,151 @@
 </section>
 
 
+<!-- RECORDING SERVER -->
+<section class="section recording-section" id="recording">
+
+    <div class="container">
+        <div class="recording-card reveal">
+
+            <div class="recording-content">
+                <span class="eyebrow">CONTENT CREATORS</span>
+                <h2>RECORDING <span>SERVER.</span></h2>
+                <p>
+                    Want to record videos or create content inside
+                    Eternals SMP? Apply for recording access here.
+                </p>
+
+                <div class="recording-address">
+                    <div>
+                        <small>RECORDING SERVER IP</small>
+                        <strong id="recording-ip">YOUR-RECORDING-SERVER-IP</strong>
+                    </div>
+                    <button class="button" type="button" data-copy-recording-ip>
+                        Copy IP
+                    </button>
+                </div>
+
+                <small id="recording-port-label">PORT: YOUR-PORT</small>
+                <a class="button primary-button recording-apply-link" href="#application">
+                    Apply for access →
+                </a>
+            </div>
+
+            <div class="recording-icon">🎥</div>
+
+        </div>
+    </div>
+
+</section>
+
+
+<!-- RECORDING APPLICATION -->
+<section class="section container" id="application">
+
+    <div class="section-heading center reveal">
+        <span class="eyebrow">JOIN OUR CONTENT TEAM</span>
+        <h2>RECORDING <span>APPLICATION.</span></h2>
+        <p>Fill in the details to apply for recording access.</p>
+    </div>
+
+    <form class="application-form reveal" id="recording-form">
+
+        <input type="hidden" name="_subject" value="New Eternals SMP recording-server application">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="app-name">Real Name *</label>
+                <input type="text" id="app-name" name="name" autocomplete="name"
+                       placeholder="Enter your real name" maxlength="100" required>
+            </div>
+
+            <div class="form-group">
+                <label for="app-email">Email Address *</label>
+                <input type="email" id="app-email" name="email" autocomplete="email"
+                       placeholder="Enter your email" maxlength="254" required>
+            </div>
+
+            <div class="form-group">
+                <label for="app-ign">Minecraft Username *</label>
+                <input type="text" id="app-ign" name="minecraft_ign" autocomplete="off"
+                       placeholder="Your Minecraft IGN" maxlength="16" required>
+            </div>
+
+            <div class="form-group">
+                <label for="app-role">Preferred Role (Optional)</label>
+                <select id="app-role" name="preferred_role">
+                    <option value="">Select a role (optional)</option>
+                    <option>Builder</option>
+                    <option>PvPer</option>
+                    <option>Miner</option>
+                    <option>Explorer</option>
+                    <option>Content Creator</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label for="app-message">Additional Message (Optional)</label>
+            <textarea id="app-message" name="message"
+                      rows="5"
+                      placeholder="Tell us something about yourself..."></textarea>
+        </div>
+
+        <button type="submit" class="button primary-button" id="application-submit">
+            Submit Application →
+        </button>
+
+        <p class="application-privacy">
+            FormSubmit will process your application details and deliver them to the Eternals SMP
+            team by email. The recipient must confirm the email address before first-time delivery.
+        </p>
+
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+
+    </form>
+
+</section>
+
+
+<!-- PLAYER PROFILE MODAL -->
+<div class="profile-modal" id="profile-modal" aria-hidden="true">
+
+    <div class="profile-modal-content" role="dialog"
+         aria-modal="true" aria-labelledby="profile-name">
+
+        <button class="profile-close" id="profile-close"
+                aria-label="Close profile">×</button>
+
+        <img id="profile-image" src="" alt="Player avatar">
+
+        <span class="eyebrow">ETERNALS SMP PLAYER</span>
+
+        <h2 id="profile-name">Player Name</h2>
+
+        <span class="profile-role" id="profile-role">PLAYER</span>
+
+        <p id="profile-about">Player information.</p>
+
+        <dl class="profile-details">
+            <div>
+                <dt>Specialty</dt>
+                <dd id="profile-specialty"></dd>
+            </div>
+            <div>
+                <dt>Play style</dt>
+                <dd id="profile-playstyle"></dd>
+            </div>
+        </dl>
+
+    </div>
+
+</div>
+
+
+
 <!-- HOW TO JOIN -->
 <section class="section join-section" id="join">
 
