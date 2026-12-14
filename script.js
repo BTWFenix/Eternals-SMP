@@ -22,17 +22,27 @@
 
 const CONFIG = {
 
-    serverIP: "Eternals-smp.aternos.me",
-
-    javaPort: "55627",
-
-    bedrockPort: "55627",
-
-    recordingIP: "Eternals-smp.aternos.me",
-
-    recordingPort: "55627",
-
-    applicationEmail: "fenixverse0@email.com",
+    // Add another object here to list a new server on the website.
+    servers: [
+        {
+            id: "public",
+            name: "Vellorin",
+            type: "Public",
+            host: "Vellorin.aternos.me",
+            javaPort: "41372",
+            bedrockPort: "41372",
+            version: "23.3"
+        },
+        {
+            id: "recording",
+            name: "RenderRealms",
+            type: "Recording",
+            host: "RenderRealms.aternos.me",
+            javaPort: "22956",
+            bedrockPort: "22956",
+            version: "23.3"
+        }
+    ],
 
     owner: "Farhan",
 
@@ -146,30 +156,123 @@ document.addEventListener("DOMContentLoaded", () => {
        3. SERVER DETAILS
     ======================================== */
 
+    const publicServer = CONFIG.servers.find(server => server.id === "public");
+    const recordingServer = CONFIG.servers.find(server => server.id === "recording");
+    const serverDirectory = document.getElementById("server-directory-grid");
+    let selectedEdition = "java";
+
+    function getServerAddress(server, edition) {
+
+        const port = edition === "bedrock"
+            ? server.bedrockPort
+            : server.javaPort;
+
+        return server.host + ":" + port;
+
+    }
+
     document.querySelectorAll(
         "#hero-ip, #join-server-ip"
     ).forEach(element => {
 
-        element.textContent = CONFIG.serverIP;
+        if (publicServer) {
+            element.textContent = publicServer.host;
+        }
 
     });
 
     const recordingIP = document.getElementById("recording-ip");
     const recordingPortLabel = document.getElementById("recording-port-label");
+    const recordingServerName = document.getElementById("recording-server-name");
 
-    if (recordingIP) {
-        recordingIP.textContent = CONFIG.recordingIP;
+    if (recordingServer && recordingIP) {
+        recordingIP.textContent = recordingServer.host;
     }
 
-    if (recordingPortLabel) {
-        recordingPortLabel.textContent = "PORT: " + CONFIG.recordingPort;
+    if (recordingServer && recordingPortLabel) {
+        recordingPortLabel.textContent =
+            "JAVA PORT: " + recordingServer.javaPort +
+            " | BEDROCK PORT: " + recordingServer.bedrockPort;
+    }
+
+    if (recordingServer && recordingServerName) {
+        recordingServerName.textContent = recordingServer.name + " SERVER.";
+    }
+
+    if (serverDirectory) {
+
+        serverDirectory.replaceChildren();
+
+        CONFIG.servers.forEach(server => {
+
+            const card = document.createElement("article");
+            card.className = "server-directory-card reveal";
+
+            const kind = document.createElement("span");
+            kind.className = "server-type";
+            kind.textContent = server.type + " SERVER";
+
+            const name = document.createElement("h3");
+            name.textContent = server.name;
+
+            const version = document.createElement("p");
+            version.className = "server-version";
+            version.textContent = "Minecraft " + server.version + " · Java + Bedrock";
+
+            const addresses = document.createElement("div");
+            addresses.className = "server-address-list";
+
+            [["Java", "java"], ["Bedrock", "bedrock"]].forEach(([label, edition]) => {
+
+                const addressRow = document.createElement("div");
+                addressRow.className = "server-address-row";
+
+                const addressLabel = document.createElement("span");
+                addressLabel.textContent = label;
+
+                const address = document.createElement("strong");
+                address.textContent = getServerAddress(server, edition);
+
+                const copyButton = document.createElement("button");
+                copyButton.className = "button server-copy-button";
+                copyButton.type = "button";
+                copyButton.textContent = "Copy " + label;
+                copyButton.setAttribute("aria-label", "Copy " + label + " address for " + server.name);
+
+                copyButton.addEventListener("click", async () => {
+
+                    const serverAddress = getServerAddress(server, edition);
+
+                    try {
+                        await copyText(serverAddress);
+                        showToast("✓ " + label + " address copied!");
+                    } catch {
+                        showToast(serverAddress);
+                    }
+
+                });
+
+                addressRow.append(addressLabel, address, copyButton);
+                addresses.appendChild(addressRow);
+
+            });
+
+            card.append(kind, name, version, addresses);
+            serverDirectory.appendChild(card);
+
+            requestAnimationFrame(() => card.classList.add("visible"));
+
+        });
+
     }
 
 
     const edition = document.getElementById("server-edition");
 
     if (edition) {
-        edition.textContent = "Java + Bedrock";
+        edition.textContent = publicServer
+            ? "Java + Bedrock · " + publicServer.version
+            : "Java + Bedrock";
     }
 
 
@@ -277,15 +380,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
         button.addEventListener("click", async () => {
 
+            if (!publicServer) return;
+
+            const address = getServerAddress(publicServer, selectedEdition);
+
             try {
 
-                await copyText(CONFIG.serverIP);
+                await copyText(address);
 
-                showToast("✓ Server IP copied!");
+                showToast("✓ Server address copied!");
 
             } catch {
 
-                showToast("Server IP: " + CONFIG.serverIP);
+                showToast("Server address: " + address);
 
             }
 
@@ -297,9 +404,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         button.addEventListener("click", async () => {
 
-            const address = CONFIG.recordingPort
-                ? CONFIG.recordingIP + ":" + CONFIG.recordingPort
-                : CONFIG.recordingIP;
+            if (!recordingServer) return;
+
+            const address = getServerAddress(recordingServer, selectedEdition);
 
             try {
 
@@ -328,9 +435,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (recordingForm && applicationSubmit && formMessage) {
 
-        recordingForm.action =
-            "https://formsubmit.co/ajax/" + CONFIG.applicationEmail;
-
         recordingForm.addEventListener("submit", async event => {
 
             event.preventDefault();
@@ -344,37 +448,42 @@ document.addEventListener("DOMContentLoaded", () => {
 
             try {
 
-                const response = await fetch(recordingForm.action, {
+                const response = await fetch("/api/applications", {
                     headers: {
                         "Content-Type": "application/json",
                         Accept: "application/json"
                     },
                     method: "POST",
-                    body: JSON.stringify({
-                        ...Object.fromEntries(new FormData(recordingForm).entries()),
-                        _replyto: document.getElementById("app-email").value
-                    })
+                    body: JSON.stringify(
+                        Object.fromEntries(new FormData(recordingForm).entries())
+                    )
                 });
 
-                if (!response.ok) {
-                    throw new Error("Email service returned HTTP " + response.status);
+                const contentType = response.headers.get("content-type") || "";
+
+                if (!contentType.includes("application/json")) {
+                    throw new Error(
+                        "Python backend nahi mil raha. PowerShell mein `python server.py` chalao aur http://127.0.0.1:8000 kholo."
+                    );
                 }
 
                 const result = await response.json();
 
-                if (result.success !== true && result.success !== "true") {
-                    throw new Error(result.message || "Email service could not accept the application.");
+                if (!response.ok || result.success !== true) {
+                    throw new Error(
+                        result.error || "The application could not be sent. Please try again."
+                    );
                 }
 
                 recordingForm.reset();
-                formMessage.textContent =
-                    "Your application was submitted. If this is your first submission, check the recipient inbox for FormSubmit's activation email.";
+                formMessage.textContent = "Application sent successfully! We received your details.";
 
             } catch (error) {
 
                 console.error("Recording application could not be sent:", error);
-                formMessage.textContent =
-                    "We couldn't send your application right now. Please try again later.";
+                formMessage.textContent = error instanceof TypeError
+                    ? "Application server se connect nahi ho pa raha. Website ko server.py ke through open karke dobara try karein."
+                    : error.message;
                 formMessage.classList.add("error");
 
             } finally {
@@ -835,7 +944,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const joinSteps = document.getElementById("join-steps");
 
 
-    function updateEdition(selectedEdition) {
+    function updateEdition(editionName) {
+
+        if (!publicServer) return;
+
+        selectedEdition = editionName === "bedrock" ? "bedrock" : "java";
 
         editionTabs.forEach(tab => {
 
@@ -848,20 +961,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
         const port = selectedEdition === "bedrock"
-            ? CONFIG.bedrockPort
-            : CONFIG.javaPort;
+            ? publicServer.bedrockPort
+            : publicServer.javaPort;
 
 
         if (joinIP) {
 
-            joinIP.textContent = CONFIG.serverIP + ":" + port;
+            joinIP.textContent = publicServer.host + ":" + port;
 
         }
 
 
         if (joinServerIP) {
 
-            joinServerIP.textContent = CONFIG.serverIP;
+            joinServerIP.textContent = publicServer.host;
 
         }
 
@@ -885,15 +998,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? [
                     "Open Minecraft Bedrock Edition.",
                     "Go to Play, then Servers and select Add Server.",
-                    CONFIG.serverIP,
-                    "Enter port " + CONFIG.bedrockPort +
-                    " and connect if Bedrock support is enabled."
+                    publicServer.host,
+                    "Enter port " + publicServer.bedrockPort + " and connect."
                 ]
 
                 : [
                     "Launch Minecraft Java Edition.",
                     "Go to Multiplayer and select Add Server.",
-                    CONFIG.serverIP + ":" + CONFIG.javaPort,
+                    publicServer.host + ":" + publicServer.javaPort,
                     "Save the server and connect to start playing."
                 ];
 
@@ -922,6 +1034,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
     });
+
+    updateEdition(selectedEdition);
 
 
     /* ========================================
