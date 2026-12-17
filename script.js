@@ -92,12 +92,12 @@ const CONFIG = {
         },
 
         {
-            name: "PlayerTwo",
-            image: "images/players/player2.png",
-            role: "BUILDER",
-            about: "A creative member who helps shape the world.",
-            specialty: "Base and town builds",
-            playstyle: "Creative"
+            name: "VIRANDAVA",
+            image: "images/players/arpit.png",
+            role: "PVPER",
+            about: "A combat-focused player who enjoys PvP battles and testing skills.",
+            specialty: "PvP and arena fights",
+            playstyle: "Competitive"
         },
 
         {
@@ -137,25 +137,41 @@ const CONFIG = {
         {
             name: "Farhan",
             role: "OWNER",
-            image: "images/players/farhan.png"
+            image: "images/players/farhan.png",
+            skin: "images/staff skin/BTWFenix.png",
+            about: "Farhan is the owner of Eternals SMP and leads the server's community and vision.",
+            specialty: "Server leadership",
+            playstyle: "Community-focused"
+        },
+
+        {
+            name: "Tarun",
+            role: "CO-OWNER · Robinxt",
+            image: "images/players/tarun.png",
+            skin: "images/staff skin/Robinxt.png",
+            about: "Tarun, known in-game as Robinxt, is a co-owner of Eternals SMP.",
+            specialty: "Co-ownership and world building",
+            playstyle: "Creative and collaborative"
         },
 
         {
             name: "Draven",
             role: "ADMIN",
-            image: "images/players/admin.png"
+            image: "images/players/admin.png",
+            skin: "images/staff skin/Draven.png",
+            about: "Draven helps manage the server and supports players as an administrator.",
+            specialty: "Server administration",
+            playstyle: "Helpful and organized"
         },
 
         {
-            name: "ModName",
+            name: "VIRANDAVA",
             role: "MODERATOR",
-            image: "images/players/mod.png"
-        },
-
-        {
-            name: "HelperName",
-            role: "HELPER",
-            image: "images/players/helper.png"
+            image: "images/players/arpit.png",
+            skin: "images/staff skin/VIRANDAVA.png",
+            about: "VIRANDAVA is a moderator who helps manage the community and supports players.",
+            specialty: "Moderation and player support",
+            playstyle: "Fair and helpful"
         }
 
     ]
@@ -2166,7 +2182,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             playersGrid.appendChild(card);
 
-            card.addEventListener("click", () => openPlayerProfile(player, card));
+            card.addEventListener("click", () => openProfile(player, card, "PLAYER"));
 
 
             // Animate newly generated card
@@ -2185,7 +2201,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const profileClose = document.getElementById("profile-close");
     let activePlayerCard = null;
 
-    function openPlayerProfile(player, card) {
+    function openProfile(profile, card, category) {
 
         if (!profileModal) return;
 
@@ -2193,15 +2209,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
         profileImage.onerror = () => {
             profileImage.onerror = null;
-            profileImage.src = playerFallbackImage(player.name);
+            profileImage.src = playerFallbackImage(profile.name);
         };
-        profileImage.src = player.image;
-        profileImage.alt = player.name + " avatar";
-        document.getElementById("profile-name").textContent = player.name;
-        document.getElementById("profile-role").textContent = player.role;
-        document.getElementById("profile-about").textContent = player.about;
-        document.getElementById("profile-specialty").textContent = player.specialty;
-        document.getElementById("profile-playstyle").textContent = player.playstyle;
+        const modalContent = profileModal.querySelector(".profile-modal-content");
+        const hasFullSkin = Boolean(profile.skin);
+        modalContent.classList.toggle("profile-full-skin", hasFullSkin);
+        profileImage.src = hasFullSkin ? profile.skin : profile.image;
+        profileImage.alt = profile.name + " avatar";
+        document.getElementById("profile-eyebrow").textContent = "ETERNALS SMP " + category;
+        document.getElementById("profile-name").textContent = profile.name;
+        document.getElementById("profile-role").textContent = profile.role;
+        document.getElementById("profile-about").textContent = profile.about;
+        document.getElementById("profile-specialty").textContent = profile.specialty;
+        document.getElementById("profile-playstyle").textContent = profile.playstyle;
 
         activePlayerCard = card;
         profileModal.classList.add("open");
@@ -2262,9 +2282,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         CONFIG.staff.forEach(member => {
 
-            const card = document.createElement("article");
+            const card = document.createElement("button");
 
             card.className = "staff-card";
+            card.type = "button";
+            card.setAttribute("aria-haspopup", "dialog");
+            card.setAttribute("aria-controls", "profile-modal");
+            card.setAttribute("aria-label", "View " + member.name + "'s staff details");
 
 
             const avatar = document.createElement("img");
@@ -2304,6 +2328,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
             staffGrid.appendChild(card);
+            card.addEventListener("click", () => openProfile(member, card, "STAFF"));
 
         });
 
