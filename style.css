@@ -1076,6 +1076,12 @@ section {
     image-rendering: pixelated;
 }
 
+.profile-modal-content.profile-full-skin > img {
+    width: 150px;
+    height: 180px;
+    object-fit: contain;
+}
+
 .profile-modal-content h2 {
     margin-bottom: 10px;
     color: var(--navy);
@@ -1212,11 +1218,26 @@ section {
 }
 
 .staff-card {
+    width: 100%;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
     padding: 22px 12px;
     text-align: center;
     background: white;
     border: 1px solid var(--border);
     border-radius: 17px;
+}
+
+.staff-card:hover,
+.staff-card:focus-visible {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+
+.staff-card:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
 }
 
 .staff-card img {
