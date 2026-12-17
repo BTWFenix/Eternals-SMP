@@ -8,15 +8,36 @@
 
     <title>Eternals SMP | Your World. Your Legacy.</title>
     <meta name="description" content="Join Eternals SMP, explore a world of adventures, build with friends and create your own Minecraft story.">
+    <link rel="icon" type="image/svg+xml" href="images/eternals-mark.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.31/dist/lenis.css">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
+<div class="site-loader" id="site-loader" role="status" aria-label="Loading Eternals SMP">
+    <div class="loader-shell" aria-hidden="true">
+        <div class="loader-topbar">
+            <span class="loader-mark"></span>
+            <span class="skeleton loader-wordmark"></span>
+            <span class="skeleton loader-nav"></span>
+        </div>
+        <div class="loader-hero">
+            <span class="skeleton loader-pill"></span>
+            <span class="skeleton loader-title"></span>
+            <span class="skeleton loader-title loader-title-short"></span>
+            <span class="skeleton loader-copy"></span>
+            <span class="skeleton loader-copy loader-copy-short"></span>
+            <span class="skeleton loader-button"></span>
+        </div>
+        <span class="loader-caption">PREPARING YOUR WORLD</span>
+    </div>
+</div>
 
 <div class="progress-bar" id="progress-bar"></div>
 
@@ -25,8 +46,8 @@
     <nav class="navbar container">
 
         <a href="#home" class="logo">
-            <span class="logo-symbol">✦</span>
-            ETERNALS<span class="logo-blue">SMP</span>
+            <img class="logo-mark" src="images/eternals-mark.svg" alt="">
+            <span>ETERNALS<span class="logo-blue">SMP</span></span>
         </a>
 
         <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">
@@ -41,6 +62,10 @@
             <a href="#features">Features</a>
             <a href="#builds">Builds</a>
             <a href="#events">Events</a>
+            <a href="#arcade">Arcade</a>
+            <a href="#block-builder">Build</a>
+            <a href="#blaster">Blaster</a>
+            <a href="#ranks">Ranks</a>
             <a href="#players">Players</a>
             <a href="#join">How to Join</a>
         </div>
@@ -154,6 +179,119 @@
             </div>
         </div>
 
+    </div>
+</section>
+
+
+<!-- MINI GAMES -->
+<section class="arcade-section" id="arcade">
+    <div class="container arcade-layout">
+        <div class="arcade-copy reveal">
+            <span class="eyebrow">A LITTLE SIDE QUEST</span>
+            <h2>READY, SET,<br><span>MINE DASH.</span></h2>
+            <p>Dodge the blocks and see how far you can sprint through the Overworld.</p>
+            <div class="arcade-controls-hint">
+                <span class="key-hint">SPACE</span>
+                <span class="key-hint">↑</span>
+                <span>or tap JUMP to dodge</span>
+            </div>
+        </div>
+
+        <div class="arcade-machine reveal">
+            <div class="arcade-topline">
+                <span class="arcade-live-dot"></span>
+                <span>OVERWORLD RUN</span>
+                <span class="arcade-score">SCORE <strong id="game-score">0000</strong></span>
+            </div>
+            <canvas class="arcade-canvas" id="arcade-canvas" width="800" height="360"
+                    role="img" aria-label="Mine Dash game. Jump over blocks to survive."></canvas>
+            <div class="arcade-status" id="game-status" aria-live="polite">Ready when you are. How far can you go?</div>
+            <div class="arcade-actions">
+                <button class="button primary-button arcade-start" id="game-start" type="button">Start run <span>→</span></button>
+                <button class="button arcade-jump" id="game-jump" type="button" disabled>Jump ↑</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="builder-section" id="block-builder">
+    <div class="container builder-layout">
+        <div class="builder-copy reveal">
+            <span class="eyebrow">YOUR VERY OWN MINI WORLD</span>
+            <h2>BUILD IT<br><span>BLOCK BY BLOCK.</span></h2>
+            <p>Pick a block, tap a tile, and make the Overworld yours. No rules, no limits—just your imagination.</p>
+            <ul class="builder-tips">
+                <li><span>01</span> Choose a block from your hotbar</li>
+                <li><span>02</span> Tap an empty tile to place it</li>
+                <li><span>03</span> Pick the eraser to remove blocks</li>
+            </ul>
+        </div>
+
+        <div class="builder-machine reveal">
+            <div class="builder-header">
+                <div>
+                    <span class="builder-world-label">CREATIVE MODE</span>
+                    <h3>My little world</h3>
+                </div>
+                <button class="builder-reset" id="builder-reset" type="button">Reset world</button>
+            </div>
+            <div class="builder-board" id="builder-board" role="group" aria-label="World grid. Select a block, then choose a tile to build."></div>
+            <div class="builder-toolbar" role="group" aria-label="Choose a building block">
+                <button class="builder-tool selected" type="button" data-build-tool="grass" aria-pressed="true" aria-label="Select grass block">
+                    <span class="builder-swatch block-grass" aria-hidden="true"></span><span>Grass</span>
+                </button>
+                <button class="builder-tool" type="button" data-build-tool="dirt" aria-pressed="false" aria-label="Select dirt block">
+                    <span class="builder-swatch block-dirt" aria-hidden="true"></span><span>Dirt</span>
+                </button>
+                <button class="builder-tool" type="button" data-build-tool="stone" aria-pressed="false" aria-label="Select stone block">
+                    <span class="builder-swatch block-stone" aria-hidden="true"></span><span>Stone</span>
+                </button>
+                <button class="builder-tool" type="button" data-build-tool="wood" aria-pressed="false" aria-label="Select wood block">
+                    <span class="builder-swatch block-wood" aria-hidden="true"></span><span>Wood</span>
+                </button>
+                <button class="builder-tool" type="button" data-build-tool="leaves" aria-pressed="false" aria-label="Select leaves block">
+                    <span class="builder-swatch block-leaves" aria-hidden="true"></span><span>Leaves</span>
+                </button>
+                <button class="builder-tool" type="button" data-build-tool="water" aria-pressed="false" aria-label="Select water block">
+                    <span class="builder-swatch block-water" aria-hidden="true"></span><span>Water</span>
+                </button>
+                <button class="builder-tool builder-eraser" id="builder-eraser" type="button" aria-pressed="false" aria-label="Select eraser">⌫ <span>Erase</span></button>
+            </div>
+            <p class="builder-status" id="builder-status" aria-live="polite">Grass selected. Tap a tile to start building.</p>
+        </div>
+    </div>
+</section>
+
+<section class="blaster-section" id="blaster">
+    <div class="container blaster-layout">
+        <div class="blaster-copy reveal">
+            <span class="eyebrow">AIM. CLICK. POP!</span>
+            <h2>SLIME<br><span>BLASTER.</span></h2>
+            <p>Those bouncy little slimes are loose! Pop as many as you can before the 30-second timer runs out.</p>
+            <div class="blaster-tip">
+                <span>✦</span>
+                Click or tap a slime, or focus the arena and use arrow keys + Space.
+            </div>
+        </div>
+
+        <div class="blaster-machine reveal">
+            <div class="blaster-topline">
+                <span class="blaster-live-dot"></span>
+                <span>SLIME PATROL</span>
+                <div class="blaster-stats">
+                    <span>TIME <strong id="blaster-time">30</strong></span>
+                    <span>POPS <strong id="blaster-score">0</strong></span>
+                    <span>BEST <strong id="blaster-best">0</strong></span>
+                </div>
+            </div>
+            <canvas class="blaster-canvas" id="blaster-canvas" width="800" height="360"
+                    tabindex="0" role="img"
+                    aria-label="Slime Blaster game arena. Aim at the moving slimes and press Space to pop them."></canvas>
+            <div class="blaster-footer">
+                <p class="blaster-status" id="blaster-status" aria-live="polite">Ready? Start the round and catch those slimes!</p>
+                <button class="button primary-button blaster-start" id="blaster-start" type="button">Start round <span>→</span></button>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -730,6 +868,101 @@
 </section>
 
 
+<!-- RANK SHOP -->
+<section class="section rank-shop-section" id="ranks">
+    <div class="container">
+        <div class="section-heading center reveal">
+            <span class="eyebrow">BACK THE SERVER. LEVEL UP.</span>
+            <h2>CHOOSE YOUR <span>RANK.</span></h2>
+            <p>Select a rank to see its price and UPI payment QR.</p>
+        </div>
+
+        <div class="rank-selection-grid" id="rank-selection-grid" aria-label="Available server ranks"></div>
+
+        <div class="rank-checkout" id="rank-checkout" hidden>
+            <div class="rank-checkout-heading">
+                <div>
+                    <span class="eyebrow">YOUR SELECTED RANK</span>
+                    <h3 id="rank-selected-name">VIP</h3>
+                </div>
+                <strong class="rank-selected-price" id="rank-selected-price">₹5</strong>
+            </div>
+
+            <div class="rank-payment-grid">
+                <div class="rank-qr-card">
+                    <div class="rank-qr-stage">
+                        <img id="rank-qr-code" alt="" hidden>
+                        <canvas class="rank-qr-canvas" id="rank-qr-canvas" width="768" height="768"
+                                role="img" aria-label="Assembling payment QR" hidden></canvas>
+                        <span class="rank-qr-scanline" id="rank-qr-scanline" aria-hidden="true" hidden></span>
+                        <span class="rank-qr-placeholder" id="rank-qr-placeholder">Choose a rank to assemble its QR</span>
+                    </div>
+                    <span class="rank-qr-caption" id="rank-qr-caption" hidden>Scan, then enter the exact amount shown above</span>
+                    <span class="rank-qr-status" id="rank-qr-status" role="status" aria-live="polite"></span>
+                </div>
+
+                <div class="rank-payment-details">
+                    <span class="eyebrow">PAY DIRECTLY VIA UPI</span>
+                    <p>Check the rank and exact amount in your UPI app before approving payment.</p>
+                    <div class="rank-upi-address">
+                        <div>
+                            <small>UPI ID · MASKED</small>
+                            <strong id="rank-upi-id">••••••••@fam</strong>
+                        </div>
+                        <button class="rank-copy-upi" id="rank-copy-upi" type="button" aria-label="Copy the hidden UPI ID">Copy</button>
+                    </div>
+                    <a class="button primary-button rank-pay-link" id="rank-pay-link"
+                       href="upi://pay?pa=9139985536%40fam&amp;pn=Eternals%20SMP&amp;am=5&amp;cu=INR&amp;tn=ETERNALS%20VIP%20rank"
+                       aria-haspopup="true" aria-expanded="false" aria-controls="upi-app-picker">
+                        Open UPI app ↗
+                    </a>
+                    <div class="upi-app-picker" id="upi-app-picker" role="region"
+                         aria-labelledby="upi-app-picker-title" hidden>
+                        <div class="upi-app-picker-heading">
+                            <div>
+                                <span class="eyebrow">PAY WITH YOUR PREFERRED APP</span>
+                                <h4 id="upi-app-picker-title">Choose a UPI app</h4>
+                            </div>
+                            <button class="upi-app-close" id="upi-app-close" type="button"
+                                    aria-label="Close UPI app choices">×</button>
+                        </div>
+                        <p class="upi-app-summary" id="upi-app-summary"></p>
+                        <div class="upi-app-grid" id="upi-app-grid"></div>
+                        <p class="upi-app-note">On Android, the app opens if installed; otherwise its website opens. On other devices, provider websites open. Use the QR code in a UPI app to pay.</p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="rank-order-form" id="rank-order-form">
+                <h4>Already paid? Send your details for manual verification.</h4>
+                <div class="rank-order-fields">
+                    <div class="form-group">
+                        <label for="rank-player-ign">Minecraft username *</label>
+                        <input type="text" id="rank-player-ign" name="minecraft_ign"
+                               autocomplete="off" maxlength="16" pattern="[A-Za-z0-9_]{1,16}"
+                               placeholder="Your in-game name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="rank-payment-reference">UPI transaction reference / UTR *</label>
+                        <input type="text" id="rank-payment-reference" name="payment_reference"
+                               autocomplete="off" minlength="6" maxlength="64"
+                               pattern="[A-Za-z0-9_-]{6,64}" placeholder="Reference from your UPI app" required>
+                    </div>
+                </div>
+                <button class="button primary-button" id="rank-order-submit" type="submit">Submit for verification →</button>
+                <p class="rank-privacy">
+                    Your Minecraft username and payment reference are sent via FormSubmit to the server owner for manual verification.
+                    This request does not confirm payment or automatically grant a rank. Never share your UPI PIN or OTP.
+                </p>
+                <p class="rank-order-message" id="rank-order-message" role="status" aria-live="polite"></p>
+            </form>
+
+            <p class="rank-manual-note">The owner will verify the payment in FamPay before granting your rank. UPI payments are not processed or confirmed automatically by this website.</p>
+        </div>
+    </div>
+</section>
+
+
 <!-- RULES -->
 <section class="section container" id="rules">
 
@@ -907,7 +1140,8 @@
 
             <div class="footer-brand">
                 <a href="#home" class="logo">
-                    ✦ ETERNALS<span class="logo-blue">SMP</span>
+                    <img class="logo-mark" src="images/eternals-mark.svg" alt="">
+                    <span>ETERNALS<span class="logo-blue">SMP</span></span>
                 </a>
 
                 <p>
@@ -922,6 +1156,10 @@
                 <a href="#features">Features</a>
                 <a href="#builds">Builds</a>
                 <a href="#events">Events</a>
+                <a href="#arcade">Arcade</a>
+                <a href="#block-builder">Block Builder</a>
+                <a href="#blaster">Slime Blaster</a>
+                <a href="#ranks">Ranks</a>
             </div>
 
             <div class="footer-column">
@@ -961,6 +1199,8 @@
 <div class="toast" id="toast"></div>
 
 
+<script src="https://unpkg.com/lenis@1.3.31/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/gsap@3.15.1/dist/gsap.min.js"></script>
 <script src="script.js"></script>
 
 </body>
